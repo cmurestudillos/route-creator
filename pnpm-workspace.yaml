@@ -8,7 +8,9 @@ overrides:
   form-data: "^4.0.6"
   undici: "^6.29.1"
   fast-uri: "^3.1.9"
-  tar: "^7.5.18"
+  tar: "^8.0.2"
+  "cross-spawn@7": "^7.1.2"
+  unzipper: "^0.12.5"
   js-yaml: "^4.3.2"
   "@xmldom/xmldom": "^0.8.15"
   http-cache-semantics: "^4.2.1"
@@ -22,6 +24,14 @@ overrides:
 # lint y build. Solo se usa en desarrollo con patrones de nuestra configuración y no llega al instalador.
 # Esta excepción también oculta el aviso en producción: comprobar que `pnpm why minimatch --prod` sigue vacío.
 # Quitarla cuando `pnpm why minimatch` no muestre ninguna versión < 11.0.1. Revisar en 2027-05.
+#
+# minimatch 9/10 (GHSA-c859-jr93-m5j4, minimatch.escape() inexacto) y glob 7 (GHSA-c6wh-w8c3-cv3g, `ignore` absoluto
+# ignorado si la ruta contiene llaves): solo corregidos en minimatch >= 11.0.8 y glob >= 14.0.6. Llegan por
+# electron-builder/@electron/asar, que llama a glob 7 con su API de callbacks (eliminada en glob 9), así que forzarlas
+# rompe el empaquetado. Solo afectan al build, no llegan al instalador y nuestras rutas no usan escape() ni llaves.
+# Quitarlas cuando electron-builder use @electron/asar >= 4 (sin glob 7). Revisar en 2027-05.
 auditConfig:
   ignoreGhsas:
     - GHSA-g3hv-75wg-m249
+    - GHSA-c859-jr93-m5j4
+    - GHSA-c6wh-w8c3-cv3g
