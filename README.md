@@ -160,7 +160,9 @@ principal la añade a la petición.
 
 La landing está en `docs/` (HTML, CSS y JS sin dependencias ni build) y se publica con GitHub Pages desde la rama
 `master`, carpeta `/docs`. Lee la última versión publicada de la API de releases de GitHub para rellenar los enlaces de
-descarga, así que no hay que tocarla al publicar una versión.
+descarga y el número de versión. Aun así, al publicar una versión hay que actualizar a mano `#heroVersion` y
+`#releaseTag` en `docs/index.html`: es el texto que se muestra si falla la llamada a la API (ver
+[Publicar una versión](#-publicar-una-versión)).
 
 ### Regenerar las capturas
 
